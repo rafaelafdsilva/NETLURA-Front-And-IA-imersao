@@ -1,0 +1,485 @@
+/* Estilos inspirados na Netflix */
+
+body {
+    background-color: #000000;
+    /* Define o fundo da página em preto (cor padrão da Netflix) */
+    color: #ffffff;
+    /* Define a cor padrão do texto em branco */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    /* Define a tipografia padrão */
+    margin: 0;
+    /* Remove as margens padrão do navegador */
+    padding: 0;
+    /* Remove o espaçamento interno padrão do navegador */
+    display: flex;
+    /* Ativa o modelo de layout flexível */
+    justify-content: center;
+    /* Centra os elementos horizontalmente */
+    align-items: center;
+    /* Centra os elementos verticalmente */
+    height: 100vh;
+    /* Define o altura como 100% da altura da janela */
+    overflow: hidden;
+    /* Oculta qualquer conteúdo que ultrapassar as bordas */
+}
+
+body.light-mode {
+    background-color: #f7f7f7;
+    color: #111111;
+}
+
+body.light-mode main {
+    background-color: #ffffff;
+}
+
+body.light-mode .profile-link p {
+    color: #111111;
+}
+
+body.light-mode .profile-link img {
+    opacity: 0.95;
+}
+
+#netflix-logo {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    z-index: 20;
+    font-family: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#netflix-logo .logo-n {
+    color: #e50914;
+}
+
+#netflix-logo .logo-text {
+    color: #e50914;
+}
+
+#theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 24px;
+    border-radius: 12px;
+    border: none;
+    background-color: #cccccc00;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    outline: none;
+}
+
+#theme-toggle::after {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #fff;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s;
+}
+
+body.light-mode #theme-toggle {
+    background-color: #000000;
+}
+
+body.light-mode #theme-toggle::after {
+    transform: translateX(26px);
+}
+
+main {
+    text-align: center;
+    /* Alinha o conteúdo ao centro */
+    max-width: 1200px;
+    /* Define a largura máxima do container */
+    padding: 20px;
+    /* Adiciona espaçamento interno */
+}
+
+h1 {
+    font-size: 3rem;
+    /* Define o tamanho do texto (3 vezes o tamanho padrão) */
+    margin-bottom: 2rem;
+    /* Adiciona espaço abaixo do título */
+    font-weight: 300;
+    /* Define um peso de fonte mais leve */
+}
+
+.profiles {
+    display: flex;
+    /* Ativa o modelo de layout flexível */
+    justify-content: center;
+    /* Centra os perfis horizontalmente */
+    gap: 2rem;
+    /* Define o espaço entre os elementos */
+    flex-wrap: wrap;
+    /* Permite que os elementos quebrem para a próxima linha */
+}
+
+.profile-link {
+    display: flex;
+    /* Ativa o modelo de layout flexível */
+    flex-direction: column;
+    /* Organiza os elementos em coluna (vertical) */
+    align-items: center;
+    /* Centraliza os itens horizontalmente */
+    cursor: pointer;
+    /* Muda o cursor do mouse para indicar que é clicável */
+    transition: transform 0.3s ease;
+    /* Anima a transformação ao longo de 0.3 segundos */
+    text-decoration: none;
+    /* Remove sublinhado do link */
+    color: inherit;
+    /* Herda a cor do texto */
+}
+
+.profile-link:hover {
+    transform: scale(1.1);
+    /* Aumenta o tamanho do perfil em 10% quando o mouse passa sobre ele */
+}
+
+.profile-link img {
+    width: 150px;
+    /* Define a largura da imagem em 150 pixels */
+    height: 150px;
+    /* Define a altura da imagem em 150 pixels */
+    border-radius: 0%;
+    /* Define o arredondamento das bordas (0% = quadrado) */
+    object-fit: cover;
+    /* Garante que a imagem preencha todo o espaço sem distorção */
+    transition: border-color 0.3s ease;
+    /* Anima a mudança de cor da borda ao longo de 0.3 segundos */
+}
+
+.profile-link:hover img {
+    border: 2px solid transparent;
+    /* Adiciona uma borda branca ao passar o mouse (efeito visual) */
+}
+
+.profile-link p {
+    margin-top: 1rem;
+    /* Adiciona espaço acima do texto do perfil */
+    font-size: 1.2rem;
+    /* Define o tamanho do texto como 1.2 vezes o tamanho padrão */
+    font-weight: 400;
+    /* Define o peso da fonte como normal */
+}
+
+.profiles ul {
+    list-style: none; /* Remove marcadores de lista */
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.profiles ul ul {
+    list-style: none; /* Remove marcadores de lista aninhada */
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: row; /* Perfis sempre horizontais */
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.profile-item {
+    list-style: none; /* Remove marcador do item de perfil */
+}
+
+@media (min-width: 900px) {
+    .profiles ul ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+
+    /* Ajustes para telas menores ou dispositivos móveis */
+    main {
+        padding-top: 100px;
+        /* Dá espaço para o logo não sobrepor os perfis */
+    }
+
+    h1 {
+        font-size: 2rem;
+        /* Reduz o tamanho do título para telas pequenas */
+        margin-top: 2rem;
+    }
+
+    .profile-link img {
+        width: 100px;
+        /* Reduz ainda mais a largura da imagem */
+        height: 100px;
+        /* Reduz ainda mais a altura da imagem */
+    }
+
+    #netflix-logo {
+        top: 10px;
+        left: 10px;
+        font-size: 1.5rem;
+    }
+
+    .add-profile p {
+        font-size: 1rem;
+        /* Reduz o tamanho do texto para "Adicionar Perfil" */
+    }
+
+    .add-icon {
+        font-size: 3rem;
+        /* Reduz o tamanho do ícone + */
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+
+    /* Ajustes para tablets */
+    h1 {
+        font-size: 2.5rem;
+        /* Tamanho intermediário para tablets */
+    }
+
+    .profile-link img {
+        width: 140px;
+        /* Largura intermediária */
+        height: 140px;
+        /* Altura intermediária */
+    }
+
+    .profiles {
+        gap: 1.5rem;
+        /* Espaço intermediário */
+    }
+}
+
+@media (min-width: 1024px) {
+
+    /* Ajustes para desktops */
+    h1 {
+        font-size: 3rem;
+        /* Mantém o tamanho original */
+    }
+
+    .profile-link img {
+        width: 150px;
+        /* Mantém a largura original */
+        height: 150px;
+        /* Mantém a altura original */
+    }
+
+    .profiles {
+        gap: 2rem;
+        /* Mantém o espaço original */
+    }
+}
+
+/* Estilos para o botão de gerenciar perfis */
+.manage-profiles {
+    margin-top: 2rem;
+    /* Espaço acima do botão */
+}
+
+#manage-profiles-btn {
+    background: none;
+    /* Fundo transparente */
+    border: 1px solid #ffffff;
+    /* Borda branca */
+    color: #ffffff;
+    /* Texto branco */
+    padding: 10px 20px;
+    /* Espaçamento interno */
+    font-size: 1rem;
+    /* Tamanho da fonte */
+    cursor: pointer;
+    /* Cursor de ponteiro */
+    border-radius: 4px;
+    /* Bordas arredondadas */
+    transition: background-color 0.3s ease;
+    /* Transição suave */
+}
+
+#manage-profiles-btn:hover {
+    background-color: #ffffff;
+    /* Fundo branco ao passar o mouse */
+    color: #000000;
+    /* Texto preto ao passar o mouse */
+}
+
+body.light-mode #manage-profiles-btn {
+    border-color: #111111;
+    /* Borda preta no modo claro */
+    color: #111111;
+    /* Texto preto no modo claro */
+}
+
+body.light-mode #manage-profiles-btn:hover {
+    background-color: #111111;
+    /* Fundo preto ao passar o mouse no modo claro */
+    color: #ffffff;
+    /* Texto branco ao passar o mouse no modo claro */
+}
+
+.catalog-link {
+    display: inline-block;
+    margin-left: 1rem;
+    border: 1px solid #ffffff;
+    padding: 10px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.catalog-link:hover {
+    background-color: #ffffff;
+    color: #000;
+}
+
+body.light-mode .catalog-link {
+    border-color: #111;
+    color: #111;
+}
+
+body.light-mode .catalog-link:hover {
+    background-color: #111;
+    color: #fff;
+}
+
+.catalog {
+    margin-top: 2rem;
+    text-align: left;
+}
+
+.catalog h2 {
+    margin: 1rem 0 0.5rem;
+    color: #fff;
+}
+
+.subtitulo {
+    margin-bottom: 1.5rem;
+    color: #999;
+}
+
+.catalog-row {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+}
+
+.catalog-card {
+    min-width: 180px;
+    background: #141414;
+    border: 1px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    color: #fff;
+}
+
+.catalog-card img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+}
+
+.catalog-card p {
+    margin: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.back-home {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: #fff;
+    text-decoration: none;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+body.light-mode .subtitulo,
+body.light-mode .catalog h2,
+body.light-mode .catalog-card {
+    color: #111;
+}
+
+body.light-mode .catalog-card {
+    background: #eee;
+    border-color: #ccc;
+}
+
+/* Estilos para adicionar perfil */
+.add-profile {
+    display: flex;
+    /* Ativa o modelo de layout flexível */
+    flex-direction: column;
+    /* Organiza os elementos em coluna (vertical) */
+    align-items: center;
+    /* Centraliza os itens horizontalmente */
+    cursor: pointer;
+    /* Muda o cursor do mouse para indicar que é clicável */
+    transition: transform 0.3s ease;
+    /* Anima a transformação ao longo de 0.3 segundos */
+}
+
+.add-profile:hover {
+    transform: scale(1.1);
+    /* Aumenta o tamanho do perfil em 10% quando o mouse passa sobre ele */
+}
+
+.add-icon {
+    width: 150px;
+    /* Define a largura */
+    height: 150px;
+    /* Define a altura */
+    border: 2px solid #ffffff;
+    /* Borda branca */
+    border-radius: 0%;
+    /* Quadrado */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    /* Tamanho do + */
+    color: #ffffff;
+    /* Cor do + */
+    transition: border-color 0.3s ease;
+}
+
+.add-profile:hover .add-icon {
+    border-color: #f6f5f5;
+    /* Borda vermelha ao hover */
+}
+
+.add-profile p {
+    margin-top: 1rem;
+    /* Espaço acima do texto */
+    font-size: 1.2rem;
+    /* Tamanho do texto */
+    font-weight: 400;
+    /* Peso da fonte */
+}
+
+body.light-mode .add-icon {
+    border-color: #111111;
+    color: #111111;
+}
+
+body.light-mode .add-profile:hover .add-icon {
+    border-color: #e50914;
+}
